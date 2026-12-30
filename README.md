@@ -1,4 +1,4 @@
-# Paper Writing Skills
+# My Writing Skills
 
 两个给 Claude Code、Codex 等 Agent 使用的论文 skill。
 一个帮你找文献、读文献，一个帮你逐段修改英文论文。可以一起用，也可以只装一个。
@@ -30,13 +30,11 @@
 
 ```text
 请帮我安装 https://github.com/ansoco/my-writing-skills 里的两个 skill。
-1. 下载仓库，把 skills/lit-forest 和 skills/polish-viewer 整个复制到当前项目的技能目录，不要装到全局。Claude Code 是项目里的 .claude/skills/，其他 Agent 是项目里的 .agents/skills/。仓库下载到项目外的临时文件夹。
+1. 先问我装在当前项目还是全局，我没有特别说明就装在当前项目。然后下载仓库，把 skills/lit-forest 和 skills/polish-viewer 整个复制到对应的技能目录。Claude Code 是 .claude/skills/，其他 Agent 是 .agents/skills/，前面加上项目文件夹或用户文件夹的路径。仓库下载到项目外的临时文件夹。
 2. 如果已有同名文件夹，先问我，不要直接覆盖。
 3. 确认 Python 不低于 3.9，再用 --help 运行 lit-forest/scripts/search.py 和 polish-viewer/tools/review_page.py，检查能否启动。
 4. 告诉我装在哪里、检查结果，以及是否需要新开会话。
 ```
-
-想装到全局，就把第 1 条改成“复制到我的用户级技能目录”。
 
 ### 方式二：手动命令
 
@@ -111,7 +109,7 @@ LitForest 的检索脚本也可以脱离 Agent 单独使用，见[直接运行�
 
 ![Polish Viewer 审阅页面，示例文字为自拟](docs/images/polish-viewer.png)
 
-在浏览器里逐段查看改了什么、为什么改，以及修改前后的中文意思，可以直接写意见或接受。
+在本地 HTML 页面里逐段查看改了什么、为什么改，以及修改前后的中文意思，可以直接写意见或接受。
 页面只记录你的决定，写入稿件前 Agent 会再问你一次。
 
 [Polish Viewer 详细说明](docs/polish-viewer.md) · [依赖](docs/polish-viewer.md#依赖)
