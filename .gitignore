@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.polish/
+*.zip
+*.pdf
+*.bib
+*.tex
+*.log
+
+# Local dependencies and development fixtures
+/skills/polish-viewer/tools/review_page_assets/katex/
+/skills/polish-viewer/tools/test_review_page.py
+/skills/lit-forest/scripts/test_reports.py
+/skills/lit-forest/assets/example.json
+
+# Local LitForest outputs from README examples
+/research/
+/candidates.json

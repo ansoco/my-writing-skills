@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@title@@</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:3vw;background:#f7f6f0;color:#142d38;font:16px/1.65 system-ui,sans-serif}header{border-top:4px solid #142d38;padding-top:18px}small,code{font:13px/1.6 monospace;color:#426572}h1{font:700 clamp(26px,4vw,48px)/1.25 Georgia,serif;margin:15px 0}a{color:#11665e;text-underline-offset:4px}nav,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}button,input,select{padding:9px 14px;font:inherit;border:1px solid #b5c5c3;background:white;border-radius:6px;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button:hover,button.on{color:white;background:#155952}.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.paths button{text-align:left;border-top:4px solid #19766b;padding:18px}.paths b{display:block;font-size:19px;margin-bottom:8px}.target{background:#152f3e;color:white;text-align:center;padding:18px;margin:10px 0 28px;border-radius:6px}.target strong{color:#ffd39f}.toolbar{align-items:center;border-bottom:1px solid #ccd6d4;padding-bottom:15px}.toolbar input{flex:1;min-width:160px}.toolbar input[type=checkbox]{flex:none;min-width:0}article{margin:35px 0}h2{margin:0;font-size:22px}article>p{margin:6px 0 19px;color:#47616c}section{display:grid;grid-template-columns:88px 1fr;gap:15px}aside{font: bold 20px/1.6 Georgia;color:#46626a}main{border-left:2px solid #b7cdca;padding:0 0 22px 24px;position:relative}main:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#19766b;left:-6px;top:11px}main p{margin:4px 0}em{font:13px system-ui;background:#e8ede9;padding:3px 7px;border-radius:4px}em.A{background:#ffdbac;color:#773100}summary{font-weight:600}details{margin:16px 0;background:white;padding:16px}details p{border-top:1px solid #ddd;padding-top:12px}[hidden]{display:none}footer{border-top:1px solid #bbc;padding:16px 0}@media(max-width:680px){.paths{grid-template-columns:1fr}section{grid-template-columns:54px 1fr;gap:6px}main{padding-left:15px}aside{font-size:16px}code{overflow-wrap:anywhere}}
+.paths>div,#focus:not(:empty){background:white;padding:17px;border-top:4px solid #19766b}.paths button,button[data-key]{font-size:14px;border:1px solid #bad4c9;padding:4px 7px;margin:3px 0;color:#155952}button[data-key]:hover{background:#155952;color:white}#focus a{font-size:13px}#focus h2 a{font-size:18px}#close{float:right}section[data-new="1"] aside:after{display:block;content:"新增";font:12px system-ui;color:#097767;margin-top:6px}#reading{padding:18px;background:white;border-top:4px solid #19766b;overflow:auto}table{border-collapse:collapse;font-size:15px;min-width:640px}th,td{padding:10px;border-bottom:1px solid #d0dedb;text-align:left;vertical-align:top}th{color:#16635b;white-space:nowrap}.alert{padding:12px;background:#fff0dc}</style>@@header@@<div id="focus"></div>@@extras@@<nav>@@nav@@</nav>
+<div class="toolbar"><select aria-label="优先级" id="rank"><option value="">全部优先级</option><option value="A">A · 优先新增</option><option value="B">B · 按需引用</option><option value="C">C · 储备</option><option value="原">现稿已引</option></select><label><input type="checkbox" id="fresh"> 仅本轮新增</label><input id="q" type="search" placeholder="查作者、题名、年份、观点、引用键" aria-label="搜索文献"><output id="num"></output><button id="reset">重置</button></div>
+@@timeline@@<footer>@@footer@@</footer><script>
+const get=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],q=get('#q'),rank=get('#rank');let topic='0';
+function update(){
+let count=0;
+for(const el of all('[data-g]'))el.classList.toggle('on',el.dataset.g===topic);
+for(const group of all('article')){
+let hits=0;
+for(const item of group.querySelectorAll('section')){
+item.hidden=get("#fresh").checked&&item.dataset.new!=="1"||!(topic==='0'||topic===group.id)||!!rank.value&&item.dataset.r!==rank.value||!item.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+if(!item.hidden)hits++;
+}group.hidden=!hits;count+=hits;
+}get('#num').textContent=count?count+' / @@count@@ 条':'没有匹配项，请重置筛选'}
+for(const b of all('[data-g]'))b.onclick=()=>{topic=b.dataset.g;update();if(b.closest('.paths'))get('nav').scrollIntoView()};
+get('#reset').onclick=()=>{get('#fresh').checked=false;q.value=rank.value='';topic='0';update()};q.oninput=rank.onchange=update;update();
+const refs=@@refs@@,edges=@@edges@@;
+function focusPaper(k){
+ const [name,title,url,desc]=refs[k];
+ let s='<button id="close">收起</button><h2>'+name+' · <a target="_blank" rel="noopener" href="'+url+'">'+title+'</a></h2><p>'+desc+'</p>';
+ for(let i=0;i<2;i++){
+ let list=edges.filter(e=>e[i]===k);
+ s+='<b>'+(i?'前向 · 引用它的论文':'后向 · 它引用的论文')+'　'+list.length+'</b><p>'+(list.map(e=>{let other=e[1-i];return '<button title="'+refs[other][1]+'" data-key="'+other+'">'+refs[other][0]+'</button> '+e[2];}).join('　')||'本图未收录')+'</p>';
+ }
+ get('#focus').innerHTML=s+'<small>数字仅统计图内直接引用。带页码的链接打开原文；点击编号可打开引用方的 OpenAlex 记录，查找该被引编号。</small>';
+ get('#focus').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{if(e.target.dataset.key)focusPaper(e.target.dataset.key);if(e.target.id==='close')get('#focus').innerHTML=''});
+get('#fresh').onchange=update;
+function followLink(){
+ const k=location.hash.slice(1);
+ if(Object.hasOwn(refs,k))focusPaper(k)
+}
+window.addEventListener('hashchange',followLink);followLink();
+</script></html>

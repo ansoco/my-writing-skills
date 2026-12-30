@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="review-page-token" content="{{TOKEN}}">
+<title>审阅页面</title>
+<link rel="stylesheet" href="/assets/katex/katex.css">
+<link rel="stylesheet" href="/assets/page.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>审阅页面</h1>
+    <span id="copy" class="muted"></span>
+    <span id="progress"></span>
+    <span id="agent" class="agent" role="status"></span>
+  </div>
+  <nav class="pages" aria-label="段落">
+    <button type="button" id="previous" title="键盘左方向键">上一段</button>
+    <div id="tabs" class="tabs"></div>
+    <button type="button" id="next" title="键盘右方向键">下一段</button>
+  </nav>
+</header>
+<p id="elsewhere" class="problem" role="alert" hidden>这个页面已在另一个标签页打开，这里已停用。写过的内容都在。<button type="button" id="take-over">改在这里继续</button></p>
+<p id="problem" class="problem" role="alert" hidden></p>
+<p class="hint muted"><del>删除</del> <ins>新增</ins> 中文里<span class="changed">浅蓝底</span>是有变化的地方。“接受”只记录决定，不改 .tex。</p>
+<main id="cards"></main>
+<script src="/assets/katex/katex.js"></script>
+<script src="/assets/page.js"></script>
+</body>
+</html>

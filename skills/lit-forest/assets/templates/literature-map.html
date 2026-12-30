@@ -1,0 +1,16 @@
+<style>
+.A #cards{display:block}.paths,.group-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.paths a{background:#fff;border-top:4px solid #367891;border-radius:8px;padding:16px;text-decoration:none;color:#214462}
+.paths a:hover,.paths a:focus{background:#def2f3}.paths small,.paths b{display:block}
+.A .group{padding:14px 0 22px;background:none;border:none}.group[hidden]{display:none}
+.group h2{font-size:22px}.group-grid article:has(.trace[open]){grid-column:1/-1}
+.trace summary{padding-top:5px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flow div{background:#f2f7fa;padding:12px;border-radius:8px}.flow p{margin:.4rem 0;border-left:2px solid #7297ab;padding-left:10px}
+@media(max-width:650px),print{.flow,.group-grid{display:block}.A #cards article{margin-bottom:12px}}
+</style>
+<div class="routes">@@routes@@</div><div class="target">@@target@@</div><div id="context"></div><h2>主题路径</h2><div class="paths">@@paths@@</div>
+<section><b>引文追踪</b>　@@trace_status@@
+<p>前向查看谁引用了这篇，后向查看它引用了谁。数字只统计图内直接邻居。点击邻居可继续追踪。</p>
+<details><summary>主题比较与其他关系 · 不计入引文</summary>@@comparisons@@</details>
+<details><summary>检索路径与覆盖范围</summary><div class="log">@@search@@</div></details></section>
+<section hidden id="focus"></section>

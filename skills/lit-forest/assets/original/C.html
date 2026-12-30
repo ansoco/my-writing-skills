@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@title@@</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{margin:0;background:#f5f5f0;color:#172f3d;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:1190px;margin:auto;padding:22px 34px 50px}
+a{color:#00685e;text-underline-offset:4px}a:hover{color:#914916}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #ccd5d2;border-radius:6px;padding:6px 13px}button:hover{border-color:currentColor}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b25b12;outline-offset:3px}
+nav,.flex,.links,.modes,.keyline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav,.flex{justify-content:space-between}nav{padding-bottom:14px;border-bottom:1px solid #cfd6d4;font-size:13px}nav a{text-decoration:none}nav .links{gap:23px}small,.muted,footer{font-size:13px;color:#53686f}.mono,code,pre,.number{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.4vw,41px);line-height:1.25;letter-spacing:-1px;margin:22px 0 8px}h2{font-size:22px;letter-spacing:-.4px}h3{font-size:16px}.lead{font-size:15px;max-width:710px}.totals{display:flex;gap:24px}.totals div{display:grid;grid-template-columns:auto auto;gap:8px;align-items:baseline;font-size:14px;font-weight:600}.totals b{font:600 35px Georgia,serif;color:#126959}.totals div+div b{color:#914916}
+.g{--ink:#126959;--pale:#def0e8}.b{--ink:#335888;--pale:#e3ebf8}.o{--ink:#914916;--pale:#fbe9d9}.v{--ink:#684e82;--pale:#eee7f5}
+#map{margin:23px 0 18px}.lane{display:grid;grid-template-columns:180px minmax(0,1fr) 20px 210px;gap:12px;align-items:center;padding:6px 0;color:var(--ink)}.lane+.lane{border-top:1px solid #dbe1dd}.label{display:flex;gap:11px;align-items:center}.number{font-size:14px;font-weight:bold;border-right:1px solid currentColor;padding-right:10px;min-width:35px}.label b,.label small,.target b,.target small,.paper b,.paper span{display:block}.lane small{font-size:12px}.rail{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px}.paper,.target{display:block;text-align:center;text-decoration:none;background:#fff;color:inherit;padding:8px 5px;border-radius:7px;border:1px solid #dfe5e1;font-size:14px;line-height:1.55}.paper span{font-size:12px}.target{background:var(--pale);border-color:transparent}.target small{color:inherit}.arrow{text-align:center;font-size:19px}.paper:hover,.target:hover,.paper[aria-current]{color:var(--ink);border-color:currentColor;box-shadow:0 0 0 1px currentColor}.paper[aria-current]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:none}.lane.active .target{border-color:var(--ink)}
+#detail{background:#fff;border-radius:10px;box-shadow:0 1px 4px #1830300b;overflow:hidden;scroll-margin-top:8px}.head{padding:15px 23px;background:#163444;color:white}.head small{color:#bdd6dd}.head h2{font-size:20px}.head button{background:transparent;border-color:#68818b;padding:4px 12px;font-size:13px}.head button:hover{background:#325466}
+#picker{padding:16px 22px 0;gap:7px}#picker button,.modes button{font-size:13px}#picker button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--pale);font-weight:bold}
+#evidence{margin:13px 22px 0;padding:0 0 0 14px;border-left:3px solid var(--ink)}#evidence h3{font:600 17px/1.45 Georgia,serif}#evidence p{margin:6px 0}#evidence a,#evidence .keyline{font-size:13px}.keyline{gap:8px 15px}code{background:#f1f4f3;padding:2px 5px;border-radius:3px}
+#toolbar{border-top:1px solid #e2e7e4;margin:17px 22px 0;padding:15px 0 0;gap:8px}.modes{gap:0}.modes button{border-radius:0;margin-right:-1px}.modes button:first-child{border-radius:6px 0 0 6px}.modes button:last-child{border-radius:0 6px 6px 0}.modes button[aria-pressed=true]{color:white;background:#244757;border-color:#244757}.copy{font-size:13px;color:#00685e}
+#view{padding:14px 22px 18px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.caption{font-size:12px;letter-spacing:.6px;font-weight:600;color:var(--ink);margin-bottom:7px}.en{font:17px/1.65 Georgia,"Times New Roman",serif}.zh{font-size:15px;line-height:1.95}.text{overflow-wrap:anywhere}.text span,.text mark{border-radius:3px;padding-block:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark{color:#152d3b;background:var(--pale);border-bottom:2px solid var(--ink)}.ref{font-weight:bold;color:var(--ink)}.text .ref{padding:0}.compare .en{font-size:16px}pre{background:#f5f7f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.foot{margin-top:14px;padding-top:12px;border-top:1px dashed #ccd7d3;color:#50646d;font-size:13px}.foot b{color:var(--ink)}#index{margin-top:30px}table{width:100%;border-collapse:collapse;text-align:left;margin-top:12px;font-size:14px}td,th{padding:10px 12px;border-bottom:1px solid #d8dfdc}th{font-size:12px;color:#51676f;background:#ebefec}td:first-child{color:#576a71}td a{color:var(--ink);font-weight:600;text-decoration:none}td a:hover{text-decoration:underline}.scroll{overflow:auto}summary{cursor:pointer;font-weight:600}details{background:white;padding:13px 18px;margin-top:15px;border-radius:6px}details p{margin:10px 0 4px}footer{margin-top:23px;border-top:1px solid #ced8d3;padding-top:15px}#print{display:none}
+@media(max-width:940px){.lane{grid-template-columns:150px 1fr 14px 155px;gap:7px}.rail{grid-template-columns:repeat(min(var(--n),2),1fr)}main{padding:17px}.totals{gap:15px}.totals b{font-size:26px}.label{gap:6px}.label b{font-size:14px}.number{padding-right:5px;min-width:28px}}
+@media(max-width:680px){nav,.links{gap:8px!important}nav a{font-size:12px}h1{margin-top:14px}#map{margin-top:10px}.lane{grid-template-columns:1fr auto;padding-block:10px;gap:8px}.arrow{display:none}.rail{grid-area:2/1/3/3}.label small{display:none}.target{font-size:12px;padding:3px 7px}.target small{display:none}.paper{padding:6px 4px}.cols{grid-template-columns:1fr;gap:16px}.head,#view{padding:14px}#picker{padding:14px 14px 0}#evidence,#toolbar{margin-inline:14px}.modes button{padding:6px 10px}.head h2{font-size:18px}td,th{padding:8px 5px}td:nth-child(2){min-width:108px}td:nth-child(4){min-width:150px}td:nth-child(5),th:nth-child(5){display:none}td:first-child,th:first-child{display:none}.en{font-size:16px}.totals{display:none}}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}nav,#detail,.copy,.back,details{display:none}#print{display:block}.page{break-before:page}.page h2{margin-bottom:12px}.page p{margin:8px 0}.page .text{margin:12px 0;font-size:11pt}.page h3{margin-top:18px}.lane{grid-template-columns:130px 1fr 12px 132px;gap:5px}.rail{grid-template-columns:repeat(var(--n),1fr)}.paper,.target,.lane small,.paper span{font-size:8pt}.totals{display:none}td,th{padding:5px;font-size:9pt}h1{font-size:22pt}#index{margin-top:14px}footer{font-size:8pt}a{text-decoration:none}}
+@media print{
+ .page .text{line-height:1.48;margin:7px 0 11px}
+ .page p{font-size:9.5pt;line-height:1.45;margin:4px 0}
+ .page h3{font-size:11pt;margin-top:10px;break-after:avoid}
+ .page:first-child .text{font-size:10.5pt}
+}
+</style></head>
+<body><main id="top">
+<nav><div class="links">@@nav@@<a href="#index">按必要性查找</a></div><button onclick="window.print()">打印全部 / 保存 PDF</button></nav>
+<header class="flex"><div><h1>@@number@@篇文献插在哪里？</h1><p class="lead">@@lead@@</p></div><div class="totals">@@totals@@</div></header>
+<section id="map" aria-label="论文与插入位置"></section>
+<section id="detail" aria-label="逐段审阅">
+<div class="head flex"><div><small id="where"></small><h2 id="sectionTitle" tabindex="-1"></h2></div><div class="links"><button id="prev">上一段</button><button id="next">下一段</button><button onclick="location.hash='top'">返回地图 ↑</button></div></div>
+<div id="picker" class="links"></div><article id="evidence" aria-live="polite"></article>
+<div id="toolbar" class="flex"><div class="modes" role="group" aria-label="阅读方式"><button data-view="both">中英对照</button><button data-view="compare">原文与建议</button><button data-view="tex">LaTeX</button><button data-view="all">连续阅读</button></div><button class="copy" id="copy">复制本段 LaTeX</button></div>
+<div id="view"></div></section>
+<section id="index"><div class="flex"><h2>@@number@@篇文献的引用优先级</h2><a class="back" href="#top">返回地图 ↑</a></div><div class="scroll"><table><thead><tr><th>次序</th><th>文献</th><th>位置</th><th>引用作用</th><th>引用键</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+@@scope@@@@history@@<footer>@@footer@@</footer><div id="print"></div>
+<script>const papers=@@papers@@,groups=@@groups@@;
+const $=id=>document.getElementById(id);
+const names=@@names@@;
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const has=k=>Object.hasOwn(papers,k);
+const group=k=>groups.find(g=>g.keys.includes(k));
+const keys=Object.keys(papers);
+let key=groups[0]?.keys[0],mode='both';
+function prose(s){
+ return esc(s).replace(/\\cite([pt])\{([^{}]+)\}/g,(_,type,list)=>{
+ const label=list.split(',').map(k=>{
+ k=k.trim();let a=(Object.hasOwn(names,k)?names[k]:esc(k));
+ if(type==='p')a=a.replace(/ \((\d+)\)$/,', $1');
+ return has(k)?'<b class="ref">'+a+'</b>':a;
+ }).join(', ');
+ return type==='p'?'('+label+')':label
+ }).replaceAll('$\\ell_1$','ℓ₁').replaceAll('$s\\log(Kd)$','<i>s</i> log(<i>Kd</i>)').replaceAll('$M$','<i>M</i>').replaceAll('$t$','<i>t</i>')
+}
+function paragraph(g,lang,focus){
+ return g.lines.map(([en,zh,ids])=>{
+ const t=lang==='en'?prose(en):esc(zh);
+ return ids.length&&(!focus||ids.includes(focus))?'<mark>'+t+'</mark>':t;
+ }).join(lang==='en'?' ':'')
+}
+const source=g=>g.lines.map(l=>l[0]).join('\n');
+const refLinks=k=>papers[k].links;
+const label=k=>papers[k].label;
+const linkTo=(k,txt,cls='')=>'<a data-key="'+k+'" class="'+cls+'" href="#'+k+'">'+txt+'</a>';
+$('map').innerHTML=groups.map(g=>'<div class="lane '+g.color+'"><div class="label"><div class="number">'+g.id+'</div><div><b>'+g.title+'</b><small>'+g.range+'</small></div></div><div class="rail" style="--n:'+g.keys.length+'">'+g.keys.map(k=>linkTo(k,'<b>'+label(k)+'</b><span>'+papers[k].tag+'</span>','paper')).join('')+'</div><div class="arrow" aria-hidden="true">→</div>'+linkTo(g.keys[0],'<b>'+g.target+'</b><small>'+g.anchor+'</small>','target')+'</div>').join('');
+$('rows').innerHTML=keys.map((k,i)=>'<tr class="'+group(k).color+'"><td class="mono">'+String(i+1).padStart(2,'0')+'</td><td>'+linkTo(k,label(k))+'</td><td>'+group(k).id+'</td><td>'+papers[k].role+'</td><td><code>'+papers[k].key+'</code></td></tr>').join('');
+function col(title,content,lang='en'){return '<div><div class="caption">'+title+'</div><div class="text '+lang+'" lang="'+(lang==='en'?'en':'zh-CN')+'">'+content+'</div></div>'}
+function statusLine(g){
+ return '　·　'+g.state+(g.warning?'　<strong style="color:#914916">'+g.warning+'</strong>':'')
+}
+function read(){
+ const g=group(key);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
+ if(mode==='all'){
+  $('view').innerHTML=groups.map(item=>'<section class="'+item.color+'"><h3>'+item.id+'　'+item.title+'</h3><small>'+item.where+'　'+item.range+statusLine(item)+'</small><div class="cols">'+col('英文建议稿',paragraph(item,'en',key))+col('中文对照',paragraph(item,'zh',key),'zh')+'</div></section>').join('');
+  return
+ }
+ $('view').innerHTML=(mode==='tex'?'<pre>'+esc(source(g))+'</pre>':mode==='both'?'<div class="cols">'+col('英文建议稿 · 高亮对应所选文献',paragraph(g,'en',key))+col('中文对照',paragraph(g,'zh',key),'zh')+'</div>':'<div class="cols compare">'+col('正式稿 · '+g.range,prose(g.original))+col('建议稿 · 高亮对应所选文献',paragraph(g,'en',key))+'</div>')+'<div class="foot"><b>插入方式　</b>'+g.note+'</div>';
+}
+function show(k,scroll){
+ key=k;
+ const g=group(k),p=papers[k];
+ $('detail').className=g.color;
+ document.querySelectorAll('.lane').forEach((row,i)=>row.classList.toggle('active',groups[i]===g));
+ document.querySelectorAll('.paper').forEach(a=>a.dataset.key===key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ $('where').innerHTML=g.where+'  /  '+g.range+'  ·  '+g.anchor+statusLine(g);
+ $('sectionTitle').innerHTML=g.id+'　'+g.title+'　·　'+g.target;
+ $('picker').innerHTML=g.keys.map(id=>'<button data-key="'+id+'" aria-pressed="'+(id===k)+'">'+label(id)+'</button>').join('');
+ $('evidence').innerHTML='<h3 lang="en">'+esc(p.title)+'</h3><div class="keyline"><small>'+p.journal+'</small><code>'+papers[k].key+'</code>'+refLinks(k)+'</div><p><b>'+p.role+'。</b>'+p.why+'</p>';
+ $('copy').textContent='复制本段 LaTeX';
+ read();
+ if(scroll){$('detail').scrollIntoView({block:'start'});$('sectionTitle').focus({preventScroll:true})}
+}
+function select(k){
+ if(location.hash==='#'+k)show(k,true);
+ else location.hash=k;
+}
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(has(k))show(k,true)});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-key],[data-view]');
+ if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();
+ if(t.dataset.key)select(t.dataset.key);
+ else{mode=t.dataset.view;$('copy').textContent='复制本段 LaTeX';read()}
+});
+function move(n){select(groups[(groups.indexOf(group(key))+n+groups.length)%groups.length].keys[0])}
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('copy').onclick=async()=>{
+ const value=source(group(key));
+ try{await navigator.clipboard.writeText(value);$('copy').textContent='已复制本段'}
+ catch{mode='tex';read();const r=document.createRange();r.selectNodeContents(document.querySelector('#view pre'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='已选中，请手动复制'}
+};
+$('print').innerHTML=groups.map(g=>'<div class="page '+g.color+'"><h2>'+g.id+'　'+g.title+' · '+g.range+'</h2><small>'+statusLine(g).slice(3)+'</small><p>'+g.note+'</p>'+col('原文',prose(g.original))+col('建议稿',paragraph(g,'en'))+col('中文对照',paragraph(g,'zh'),'zh')+g.keys.map(k=>'<h3>'+label(k)+' · '+papers[k].role+'</h3><p>'+papers[k].title+'</p><p>'+papers[k].why+'</p>').join('')+'</div>').join('');
+if(!key){$('detail').hidden=true;$('index').hidden=true}const first=location.hash.slice(1);
+if(key)show(has(first)?first:key,has(first));
+</script></main></body></html>
